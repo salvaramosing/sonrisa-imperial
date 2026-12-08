@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sonrisa Imperial</title>
+<meta name="claude:search" content="Landing page de una clínica dental ficticia llamada Sonrisa Imperial, cuyo único fin es agendar una cita. El visitante elige un servicio, un día y una hora, deja sus datos y recibe una confirmación en pantalla. Diseño minimalista y profesional en blanco y azul real, con un logotipo de diente coronado. También: página de reservas, agenda de citas, sitio web de dentista.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE  calma clínica, profesional, mucho aire
+   IDEA   la tarjeta de cita de la clínica: servicio, día, hora, nombre
+   PICTURE el propio agendador, ancho completo bajo el título, con su tarjeta de cita que se rellena en vivo
+   COLOUR blanco, tinta azul noche, azul real #2340d9 dominante, coral #ff6a55 solo para lo que importa
+   TYPE   Sora 600 + Inter
+   LAYOUT título arriba a lo ancho; debajo panel: pasos a la izquierda, tarjeta de cita a la derecha; en móvil todo en una columna */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0b1020);
+--ink:light-dark(#0f1a33,#e9eefc);
+--mute:light-dark(#56607a,#9aa6c4);
+--line:light-dark(#dde3f0,#25304d);
+--soft:light-dark(#f2f5fd,#121a33);
+--blue:light-dark(#2340d9,#7d93ff);
+--blueInk:light-dark(#ffffff,#0b1020);
+--field:light-dark(#2340d9,#16235c);
+--coral:#ff6a55}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.brand{font-family:Sora,Inter,system-ui,sans-serif;letter-spacing:-.02em;margin:0}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+nav{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:18px max(5vw,16px);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;font-size:19px;font-weight:700;color:var(--ink);text-decoration:none}
+.brand svg{width:34px;height:34px}
+nav ul{display:flex;gap:22px;list-style:none;margin:0;padding:0;flex-wrap:wrap;align-items:center}
+nav a{color:var(--ink);text-decoration:none;font-weight:500}
+nav a:hover{color:var(--blue)}
+.cta{background:var(--blue);color:var(--blueInk)!important;padding:10px 18px;border-radius:999px;font-weight:600}
+.hero{padding-bottom:0}
+.hero h1{font-size:clamp(32px,4.6vw,52px);line-height:1.05;font-weight:600;max-width:16ch;text-wrap:balance}
+.hero p{color:var(--mute);font-size:17px;max-width:56ch;margin:14px 0 0}
+.facts{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:18px;color:var(--ink);font-size:15px}
+.facts span{display:flex;align-items:center;gap:8px;white-space:nowrap}
+.facts i{width:8px;height:8px;border-radius:50%;background:var(--blue);display:inline-block}
+.book{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:0;border:1px solid var(--line);border-radius:20px;overflow:hidden;margin-top:28px;background:var(--bg)}
+.steps{padding:clamp(18px,3vw,32px);display:grid;gap:26px}
+.step h3{font-size:17px;font-weight:600;margin-bottom:12px;display:flex;align-items:center;gap:10px}
+.step h3 b{width:26px;height:26px;border-radius:50%;background:var(--soft);color:var(--blue);display:grid;place-items:center;font-size:13px;flex:none}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip,.day,.slot{font:inherit;font-size:15px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;cursor:pointer;min-height:44px;transition:border-color .15s,background .15s}
+.chip{padding:8px 14px;text-align:left}
+.chip small{display:block;color:var(--mute);font-size:13px}
+.chip:hover,.day:hover,.slot:hover:not(:disabled){border-color:var(--blue)}
+.chip[aria-pressed=true],.day[aria-pressed=true],.slot[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:var(--blueInk)}
+.chip[aria-pressed=true] small{color:inherit;opacity:.85}
+button:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid color-mix(in srgb,var(--blue) 45%,transparent);outline-offset:2px}
+.days{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;scroll-snap-type:x mandatory}
+.day{flex:none;width:64px;padding:8px 0;text-align:center;scroll-snap-align:start}
+.day span{display:block;font-size:13px;color:var(--mute)}
+.day strong{display:block;font-family:Sora,Inter,sans-serif;font-size:20px;line-height:1.2}
+.day[aria-pressed=true] span{color:inherit;opacity:.85}
+.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px}
+.slot{padding:8px 0;font-variant-numeric:tabular-nums;white-space:nowrap}
+.slot:disabled{color:var(--mute);background:var(--soft);border-color:transparent;text-decoration:line-through;cursor:not-allowed}
+.form{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.form .full{grid-column:1/-1}
+label{display:block;font-size:14px;font-weight:500;margin-bottom:6px}
+input,textarea{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:11px 13px;min-height:46px}
+textarea{min-height:76px;resize:vertical}
+input:invalid.touched{border-color:var(--coral)}
+.card{background:var(--field);color:#fff;padding:clamp(20px,3vw,34px);display:flex;flex-direction:column;gap:18px;position:relative;overflow:hidden}
+.card svg.bg{position:absolute;right:-60px;bottom:-40px;width:260px;height:260px;opacity:.12;pointer-events:none}
+.card h3{font-size:15px;font-weight:500;opacity:.85}
+.when{font-family:Sora,Inter,sans-serif;font-size:clamp(28px,3vw,38px);line-height:1.1;font-weight:600}
+.when small{display:block;font-size:17px;font-weight:500;opacity:.85;margin-top:6px}
+.rows{display:grid;gap:10px;border-top:1px solid rgba(255,255,255,.25);padding-top:16px;position:relative}
+.rows div{display:flex;justify-content:space-between;gap:12px;font-size:15px}
+.rows dt{opacity:.8}
+.rows dd{margin:0;font-weight:600;text-align:right}
+dl{margin:0}
+.submit{margin-top:auto;font:inherit;font-weight:600;font-size:16px;min-height:52px;border:0;border-radius:999px;background:#fff;color:#142a9c;cursor:pointer;position:relative}
+.submit:hover{background:#e9edff}
+.submit:disabled{opacity:.55;cursor:not-allowed}
+.hint{font-size:13px;opacity:.85;margin:0;position:relative}
+.pick{display:flex;flex-direction:column;gap:18px;flex:1;position:relative}
+.ok{display:none;text-align:left}
+.done .pick{display:none}
+.done .ok{display:flex;flex-direction:column;gap:14px}
+.ok .tick{width:52px;height:52px;border-radius:50%;background:#fff;display:grid;place-items:center}
+.ok h2{font-size:28px;line-height:1.1;font-weight:600}
+.ok p{margin:0;opacity:.9}
+.again{font:inherit;font-weight:600;background:transparent;color:#fff;border:1px solid rgba(255,255,255,.6);border-radius:999px;min-height:46px;padding:0 18px;cursor:pointer;align-self:flex-start}
+.sample{font-size:13px;color:var(--mute);margin:12px 0 0}
+section h2{font-size:clamp(26px,3vw,34px);line-height:1.1;font-weight:600;margin-bottom:22px}
+.services{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.svc{padding:20px;border-radius:16px;background:var(--soft)}
+.svc h3{font-size:18px;font-weight:600;margin:12px 0 6px}
+.svc p{margin:0;color:var(--mute);font-size:15px}
+.svc .price{display:block;margin-top:12px;font-weight:600;white-space:nowrap}
+.svc svg{width:40px;height:40px}
+.visit{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:start}
+table{border-collapse:collapse;width:100%;font-size:16px}
+td{padding:10px 0;border-bottom:1px solid var(--line)}
+td:last-child{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.addr p{margin:0 0 10px}
+.addr a{color:var(--blue);font-weight:600}
+.close{background:var(--field);color:#fff;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+.close h2{margin:0;font-size:clamp(24px,3vw,32px)}
+.close a{background:#fff;color:#142a9c;padding:14px 24px;border-radius:999px;font-weight:600;text-decoration:none;white-space:nowrap}
+footer{padding:22px max(5vw,16px);color:var(--mute);font-size:14px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid var(--line)}
+@media(max-width:900px){.services{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.book{grid-template-columns:minmax(0,1fr)}.visit{grid-template-columns:minmax(0,1fr)}nav ul li:not(:last-child){display:none}}
+@media(max-width:480px){.form{grid-template-columns:minmax(0,1fr)}.services{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@keyframes pop{from{transform:scale(.6);opacity:0}to{transform:none;opacity:1}}
+.done .tick{animation:pop .35s ease-out}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="tooth" viewBox="0 0 64 64">
+      <path d="M32 18c-5-4-13-5-18-1-6 5-4 15-1 22 2 5 3 13 6 18 2 3 5 2 6-1l3-11c1-3 7-3 8 0l3 11c1 3 4 4 6 1 3-5 4-13 6-18 3-7 5-17-1-22-5-4-13-3-18 1z" fill="currentColor"/>
+    </symbol>
+    <symbol id="crown" viewBox="0 0 64 64">
+      <path d="M14 14l8 7 10-11 10 11 8-7-3 15H17z" fill="currentColor"/>
+    </symbol>
+  </defs>
+</svg>
+
+<nav>
+  <a class="brand" href="#inicio" aria-label="Sonrisa Imperial, inicio">
+    <svg viewBox="0 0 64 64" aria-hidden="true"><g transform="translate(6 10) scale(.82)" style="color:var(--blue)"><use href="#tooth"/></g><g transform="translate(18 -4) scale(.44)" style="color:var(--coral)"><use href="#crown"/></g></svg>
+    Sonrisa Imperial
+  </a>
+  <ul>
+    <li><a href="#servicios">Servicios</a></li>
+    <li><a href="#visita">Horario y ubicación</a></li>
+    <li><a class="cta" href="#agendar">Agendar cita</a></li>
+  </ul>
+</nav>
+
+<main id="inicio">
+<section class="band hero" id="agendar">
+  <div class="wrap">
+    <h1>Agenda tu cita en menos de un minuto</h1>
+    <p>Elige el servicio, el día y la hora que mejor te queden. Te confirmamos por teléfono o correo el mismo día.</p>
+    <div class="facts"><span><i></i>Primera valoración sin costo</span><span><i></i>Lunes a sábado</span><span><i></i>Recordatorio un día antes</span></div>
+
+    <form class="book" id="book" novalidate>
+      <div class="steps">
+        <div class="step">
+          <h3><b>1</b>¿Qué necesitas?</h3>
+          <div class="chips" id="svcs" role="group" aria-label="Servicio"></div>
+        </div>
+        <div class="step">
+          <h3><b>2</b>Elige el día</h3>
+          <div class="days" id="days" role="group" aria-label="Día"></div>
+        </div>
+        <div class="step">
+          <h3><b>3</b>Elige la hora</h3>
+          <div class="slots" id="slots" role="group" aria-label="Hora"></div>
+        </div>
+        <div class="step">
+          <h3><b>4</b>Tus datos</h3>
+          <div class="form">
+            <div><label for="f-name">Nombre completo *</label><input id="f-name" name="name" required autocomplete="name" placeholder="Ana Martínez"></div>
+            <div><label for="f-phone">Teléfono *</label><input id="f-phone" name="phone" type="tel" required autocomplete="tel" placeholder="55 1234 5678" pattern="[0-9 +()\-]{8,}"></div>
+            <div class="full"><label for="f-mail">Correo electrónico</label><input id="f-mail" name="mail" type="email" autocomplete="email" placeholder="ana@correo.com"></div>
+            <div class="full"><label for="f-note">¿Algo que debamos saber? (opcional)</label><textarea id="f-note" name="note" placeholder="Molestia en una muela, primera visita, etc."></textarea></div>
+          </div>
+        </div>
+      </div>
+
+      <aside class="card" id="card" aria-live="polite">
+        <svg class="bg" viewBox="0 0 64 64" aria-hidden="true"><use href="#tooth" style="color:#fff"/></svg>
+        <div class="pick">
+          <h3>Tu cita</h3>
+          <div class="when" id="c-when">Elige día y hora<small id="c-svc">Valoración general</small></div>
+          <dl class="rows">
+            <div><dt>Duración</dt><dd id="c-dur">30 min</dd></div>
+            <div><dt>Costo estimado</dt><dd id="c-price">Sin costo</dd></div>
+            <div><dt>Paciente</dt><dd id="c-name">Por completar</dd></div>
+          </dl>
+          <button class="submit" id="go" type="submit">Confirmar cita</button>
+          <p class="hint" id="hint">Completa día, hora, nombre y teléfono.</p>
+        </div>
+        <div class="ok" style="position:relative">
+          <div class="tick"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#2340d9" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <h2 id="ok-title">¡Listo, tu cita está apartada!</h2>
+          <p id="ok-when"></p>
+          <p id="ok-contact"></p>
+          <button class="again" type="button" id="again">Agendar otra cita</button>
+        </div>
+      </aside>
+    </form>
+    <p class="sample">Página de demostración: clínica, horarios, precios y datos de contacto son de ejemplo y el formulario no envía información a ningún lado.</p>
+  </div>
+</section>
+
+<section class="band" id="servicios">
+  <div class="wrap">
+    <h2>Lo que hacemos</h2>
+    <div class="services" id="svc-list"></div>
+  </div>
+</section>
+
+<section class="band" id="visita" style="padding-top:0">
+  <div class="wrap visit">
+    <div>
+      <h2>Horario</h2>
+      <table><tbody>
+        <tr><td>Lunes a viernes</td><td>9:00 – 19:00</td></tr>
+        <tr><td>Sábado</td><td>9:00 – 14:00</td></tr>
+        <tr><td>Domingo</td><td>Cerrado</td></tr>
+      </tbody></table>
+    </div>
+    <div class="addr">
+      <h2>Dónde estamos</h2>
+      <p>Av. Reforma 555, piso 3, consultorio 12<br>Colonia Centro, Ciudad de México</p>
+      <p>Teléfono: <a href="tel:+525555550123">55 5555 0123</a></p>
+      <p>Correo: <a href="mailto:citas@sonrisaimperial.example">citas@sonrisaimperial.example</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="band close">
+  <div class="wrap" style="display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;width:100%">
+    <h2>Tu próxima sonrisa empieza con una cita.</h2>
+    <a href="#agendar">Agendar ahora</a>
+  </div>
+</section>
+</main>
+
+<footer>
+  <span>© 2026 Sonrisa Imperial, clínica dental de ejemplo</span>
+  <span>Aviso de privacidad</span>
+</footer>
+
+<script>
+{
+const SVCS=[
+  {id:'val',name:'Valoración general',dur:30,price:0,desc:'Revisión completa, diagnóstico y plan de tratamiento.'},
+  {id:'lim',name:'Limpieza dental',dur:45,price:650,desc:'Limpieza profunda con ultrasonido y pulido.'},
+  {id:'bla',name:'Blanqueamiento',dur:60,price:3200,desc:'Blanqueamiento en consultorio, resultado en una sesión.'},
+  {id:'ort',name:'Ortodoncia',dur:40,price:800,desc:'Consulta de brackets o alineadores transparentes.'}
+];
+const DAYS=['Dom','Lun','Mar','Mié','Jue','Vie','Sáb'];
+const DAYS_L=['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
+const MONTHS=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+const money=n=>n===0?'Sin costo':'$'+n.toLocaleString('es-MX')+' MXN';
+const $=id=>document.getElementById(id);
+const st={svc:'val',day:null,slot:null};
+
+$('svc-list').innerHTML=SVCS.map(s=>`<div class="svc"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#tooth" style="color:var(--blue)"/></svg><h3>${s.name}</h3><p>${s.desc}</p><span class="price">${money(s.price)} · ${s.dur} min</span></div>`).join('');
+
+function renderSvcs(){
+  $('svcs').innerHTML=SVCS.map(s=>`<button type="button" class="chip" data-id="${s.id}" aria-pressed="${s.id===st.svc}">${s.name}<small>${money(s.price)}</small></button>`).join('');
+}
+const days=[];
+{const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()+1);
+ while(days.length<12){if(d.getDay()!==0)days.push(new Date(d));d.setDate(d.getDate()+1);}}
+const key=d=>d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();
+function renderDays(){
+  $('days').innerHTML=days.map((d,i)=>`<button type="button" class="day" data-i="${i}" aria-pressed="${st.day===i}" aria-label="${DAYS_L[d.getDay()]} ${d.getDate()} de ${MONTHS[d.getMonth()]}"><span>${DAYS[d.getDay()]}</span><strong>${d.getDate()}</strong><span>${MONTHS[d.getMonth()].slice(0,3)}</span></button>`).join('');
+}
+function slotsFor(d){
+  const end=d.getDay()===6?14:19,out=[];
+  for(let h=9;h<end;h++)for(const m of [0,30]){if(h===14&&end===19)continue;out.push(h+':'+(m?'30':'00'));}
+  let s=d.getDate()*7919+d.getMonth()*104729+1;
+  return out.map(t=>{s=s*16807%2147483647;return{t,busy:s%10<3}});
+}
+function renderSlots(){
+  if(st.day===null){$('slots').innerHTML='<p style="margin:0;color:var(--mute);grid-column:1/-1">Primero elige un día para ver las horas disponibles.</p>';return;}
+  $('slots').innerHTML=slotsFor(days[st.day]).map(x=>`<button type="button" class="slot" data-t="${x.t}" ${x.busy?'disabled aria-label="'+x.t+' ocupado"':''} aria-pressed="${st.slot===x.t}">${x.t}</button>`).join('');
+}
+function longDate(d){return DAYS_L[d.getDay()][0].toUpperCase()+DAYS_L[d.getDay()].slice(1)+' '+d.getDate()+' de '+MONTHS[d.getMonth()];}
+function renderCard(){
+  const s=SVCS.find(x=>x.id===st.svc);
+  const w=$('c-when');
+  w.firstChild.textContent=st.day===null?'Elige día y hora':longDate(days[st.day])+(st.slot?', '+st.slot+' h':'');
+  $('c-svc').textContent=s.name;
+  $('c-dur').textContent=s.dur+' min';
+  $('c-price').textContent=money(s.price);
+  const n=$('f-name').value.trim();
+  $('c-name').textContent=n||'Por completar';
+  const ready=st.day!==null&&st.slot&&n&&$('f-phone').checkValidity()&&$('f-mail').checkValidity();
+  $('hint').textContent=ready?'Revisa los datos y confirma.':'Completa día, hora, nombre y teléfono.';
+}
+function all(){renderSvcs();renderDays();renderSlots();renderCard();}
+
+$('svcs').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;st.svc=b.dataset.id;renderSvcs();renderCard();});
+$('days').addEventListener('click',e=>{const b=e.target.closest('.day');if(!b)return;st.day=+b.dataset.i;st.slot=null;renderDays();renderSlots();renderCard();});
+$('slots').addEventListener('click',e=>{const b=e.target.closest('.slot');if(!b||b.disabled)return;st.slot=b.dataset.t;renderSlots();renderCard();});
+for(const id of ['f-name','f-phone','f-mail'])$(id).addEventListener('input',renderCard);
+for(const id of ['f-name','f-phone','f-mail'])$(id).addEventListener('blur',e=>e.target.classList.add('touched'));
+
+$('book').addEventListener('submit',e=>{
+  e.preventDefault();
+  for(const id of ['f-name','f-phone','f-mail'])$(id).classList.add('touched');
+  const n=$('f-name').value.trim();
+  if(st.day===null){$('hint').textContent='Falta elegir el día.';$('days').scrollIntoView({block:'center',behavior:'smooth'});return;}
+  if(!st.slot){$('hint').textContent='Falta elegir la hora.';$('slots').scrollIntoView({block:'center',behavior:'smooth'});return;}
+  if(!n){$('hint').textContent='Falta tu nombre.';$('f-name').focus();return;}
+  if(!$('f-phone').checkValidity()){$('hint').textContent='Revisa tu teléfono (al menos 8 dígitos).';$('f-phone').focus();return;}
+  if(!$('f-mail').checkValidity()){$('hint').textContent='Revisa tu correo.';$('f-mail').focus();return;}
+  const s=SVCS.find(x=>x.id===st.svc);
+  $('ok-title').textContent='¡Listo, '+n.split(' ')[0]+'! Tu cita está apartada.';
+  $('ok-when').textContent=s.name+' · '+longDate(days[st.day])+' a las '+st.slot+' h ('+s.dur+' min).';
+  const mail=$('f-mail').value.trim();
+  $('ok-contact').textContent='Te llamaremos al '+$('f-phone').value.trim()+(mail?' o escribiremos a '+mail:'')+' para confirmar. Llega 10 minutos antes.';
+  $('card').classList.add('done');
+  $('card').scrollIntoView({block:'nearest',behavior:'smooth'});
+});
+$('again').addEventListener('click',()=>{
+  $('card').classList.remove('done');st.day=null;st.slot=null;
+  $('book').reset();for(const id of ['f-name','f-phone','f-mail'])$(id).classList.remove('touched');
+  all();
+});
+all();
+}
+</script>
+</body>
+</html>
